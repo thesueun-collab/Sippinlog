@@ -40,10 +40,10 @@ video::-webkit-media-controls-enclosure{display:none!important}
     if (window.__el) return;   /* the scene is moving: warm the three envelope layers (~83 KB) for the tap */
     window.__el = ['assets/env-back.webp', 'assets/card-cut.webp', 'assets/env-front.webp'].map(function (u) { var m = new Image(); m.src = u; return m; }); });
   /* the splash clip ships inside this page (no second request, no wait): base64 → Blob URL */
-  try { var B = window.__HVB; if (!B) throw 0; var bs = atob(B), u8 = new Uint8Array(bs.length); for (var j = 0; j < bs.length; j++) u8[j] = bs.charCodeAt(j); v.src = window.__hvURL = URL.createObjectURL(new Blob([u8], { type: 'video/mp4' })); window.__HVB = null; } catch (e) { v.src = 'assets/home.mp4'; }
+  try { var B = window.__HVB; if (!B) throw 0; var bs = atob(B), u8 = new Uint8Array(bs.length); for (var j = 0; j < bs.length; j++) u8[j] = bs.charCodeAt(j); v.src = window.__hvURL = URL.createObjectURL(new Blob([u8], { type: 'video/mp4' })); window.__HVB = null; } catch (e) { v.src = 'assets/home2.mp4'; }
   window.__hv = v;
   if (!rm) { var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name !== 'NotAllowedError') return; v._blocked = 1;
-    try { window.__ha = fetch('assets/home-anim.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); }); window.__ha.catch(function () { }); } catch (x) { } }); }   /* autoplay refused: start fetching the animated-WebP stand-in now */
+    try { window.__ha = fetch('assets/home-anim2.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); }); window.__ha.catch(function () { }); } catch (x) { } }); }   /* autoplay refused: start fetching the animated-WebP stand-in now */
 } catch (e) { } })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2055,7 +2055,7 @@ function resetScrollUI() { WORLD.lastY = 0; app.classList.remove('navhide', 'scr
 /* =========================================================
    Sound: Web Audio glass clink synced to the home GIF
    ========================================================= */
-const ANIM_SRC = 'assets/home-anim.webp', ANIM_LOOP = 1, VID_SRC = window.__hvURL || 'assets/home.mp4', CARD_IMG = 'assets/card-cut.webp', ENV_BACK = 'assets/env-back.webp', ENV_FRONT = 'assets/env-front.webp', ENV_MS = 800;
+const ANIM_SRC = 'assets/home-anim2.webp', ANIM_LOOP = 1, VID_SRC = window.__hvURL || 'assets/home2.mp4', CARD_IMG = 'assets/card-cut.webp', ENV_BACK = 'assets/env-back.webp', ENV_FRONT = 'assets/env-front.webp', ENV_MS = 800;
 const CLINK_AT = 0.40, STILL_AT = 0.42;   // glasses meet at 0.40s of the 1.0s loop
 const SND = { ctx: null, out: null, noise: null, on: false, hero: null, heroVis: false, running: false, raf: 0, vfc: 0, vid: null, lastT: 0, done: -1, amb: null, chimeT: 0, crT: 0, log: [], vlog: [] };
 if (QS.get('debug')) window.__jansang = SND;
